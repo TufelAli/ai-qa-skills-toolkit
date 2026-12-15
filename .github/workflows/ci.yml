@@ -1,0 +1,26 @@
+name: AI QA Skills & Guardrails CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run unit & guardrail evaluation tests
+        run: python -m unittest discover -s tests -v
+      - name: Validate all SKILL.md definitions
+        env:
+          PYTHONPATH: src
+        run: python -m skills_eval validate-skills --skills-dir skills
+      - name: Verify skill-guided sample passes guardrail audit
+        env:
+          PYTHONPATH: src
+        run: python -m skills_eval audit evals/skill_guided_sample.spec.ts

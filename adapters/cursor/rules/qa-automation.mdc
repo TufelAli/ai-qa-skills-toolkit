@@ -1,0 +1,13 @@
+---
+description: Financial Services QA Automation Conventions (Playwright, Java BDD, Pytest)
+globs: ["**/*.spec.ts", "**/*Steps.java", "**/test_*.py"]
+alwaysApply: true
+---
+
+# SDET AI Guardrails
+
+- Follow Page Object Model separation: keep locators inside `pages/`, never raw XPath inside test specs.
+- Never use `page.waitForTimeout(...)`, `Thread.sleep(...)`, or `time.sleep(...)` for UI synchronization; use web-first assertions or explicit condition waits.
+- Every test must carry a requirement or parity tag (`[SM-XX]` or `[REQ-XX]`).
+- Assert exact status codes, visible role/alert text, or schema contracts—never placeholder `toBeTruthy()` / `assert True`.
+- Use synthetic fixtures only; never commit real credentials, tokens, or client data.
